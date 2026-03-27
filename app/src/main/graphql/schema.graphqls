@@ -1,0 +1,63 @@
+type Query {
+  allLifts(status: LiftStatus): [Lift!]!
+  allTrails(status: TrailStatus): [Trail!]!
+  allHotels(status: HotelStatus): [Hotel!]!
+  Lift(id: ID!): Lift
+  Trail(id: ID!): Trail
+  Hotel(id: ID!): Hotel
+  liftCount(status: LiftStatus): Int!
+  trailCount(status: TrailStatus): Int!
+}
+
+type Mutation {
+  setLiftStatus(id: ID!, status: LiftStatus!): Lift!
+  setTrailStatus(id: ID!, status: TrailStatus!): Trail!
+  setHotelStatus(id: ID!, status: HotelStatus!): Hotel!
+}
+
+type Subscription {
+  liftStatusChange: Lift
+  trailStatusChange: Trail
+  hotelStatusChange: Hotel
+}
+
+type Lift {
+  id: ID!
+  name: String!
+  status: LiftStatus
+  capacity: Int!
+  night: Boolean!
+  elevationGain: Int!
+}
+
+type Trail {
+  id: ID!
+  name: String!
+  status: TrailStatus
+  difficulty: String!
+  groomed: Boolean!
+  trees: Boolean!
+  night: Boolean!
+}
+
+type Hotel {
+  id: ID!
+  name: String!
+  status: HotelStatus
+}
+
+enum LiftStatus {
+  OPEN
+  CLOSED
+  HOLD
+}
+
+enum TrailStatus {
+  OPEN
+  CLOSED
+}
+
+enum HotelStatus {
+  OPEN
+  CLOSED
+}

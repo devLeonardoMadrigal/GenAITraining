@@ -1,0 +1,75 @@
+query GetAllLifts {
+  allLifts {
+    id
+    name
+    status
+    capacity
+    night
+    elevationGain
+  }
+}
+
+query GetAllTrails {
+  allTrails {
+    id
+    name
+    status
+    difficulty
+    groomed
+    trees
+    night
+  }
+}
+
+query GetAllHotels {
+  allHotels {
+    id
+    name
+    status
+  }
+}
+
+mutation SetLiftStatus($id: ID!, $status: LiftStatus!) {
+  setLiftStatus(id: $id, status: $status) {
+    id
+    status
+  }
+}
+
+mutation SetTrailStatus($id: ID!, $status: TrailStatus!) {
+  setTrailStatus(id: $id, status: $status) {
+    id
+    status
+  }
+}
+
+mutation SetHotelStatus($id: ID!, $status: HotelStatus!) {
+  setHotelStatus(id: $id, status: $status) {
+    id
+    status
+  }
+}
+
+subscription OnLiftStatusChange {
+  liftStatusChange {
+    id
+    name
+    status
+  }
+}
+
+subscription OnTrailStatusChange {
+  trailStatusChange {
+    id
+    name
+    status
+  }
+}
+
+subscription OnHotelStatusChange {
+  hotelStatusChange {
+    id
+    name
+    status
+  }
+}
